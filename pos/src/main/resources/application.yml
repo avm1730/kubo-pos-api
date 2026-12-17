@@ -1,0 +1,72 @@
+quarkus:
+  http:
+    port: 8082
+  app:
+    name: punto_venta
+
+  # ==========================================
+  # LOGS (JSON PARA LOKI / GRAFANA)
+  # ==========================================
+  log:
+    level: INFO
+    category:
+      "com.nexora":
+        level: DEBUG
+    console:
+      json: true
+      json-pretty-print: false
+
+  # ==========================================
+  # CONFIGURACIÓN DE BASE DE DATOS (MYSQL)
+  # ==========================================
+  datasource:
+    db-kind: mysql
+    username: nexora_pos
+    password: nexora_pos
+    jdbc:
+      url: jdbc:mysql://localhost:3306/nexora_pos
+      max-size: 16
+      min-size: 2
+
+  hibernate-orm:
+    database:
+      generation: update # Opciones: none, validate, update, drop-and-create
+    log:
+      sql: false # Cambia a true solo cuando necesites revisar SQL exacto
+
+  # ==========================================
+  # OPENAPI / SWAGGER UI
+  # ==========================================
+  smallrye-openapi:
+    path: /openapi
+    info-title: "Nexora POS API"
+    info-version: "1.0.0"
+    info-description: "API para el sistema de punto de venta"
+    info-contact-name: "Nexora"
+    info-contact-email: "soporte@nexora.com"
+    auto-add-security: false
+
+  swagger-ui:
+    path: /swagger-ui
+    always-include: true
+    theme: "flattop"
+
+# ==========================================
+# PERFIL DE DESARROLLO (%dev)
+# ==========================================
+"%dev":
+  quarkus:
+    datasource:
+      jdbc:
+        url: jdbc:mysql://localhost:3306/nexora_pos
+    hibernate-orm:
+      database:
+        generation: update
+      log:
+        sql: true
+    oidc:
+      enabled: false
+    smallrye-openapi:
+      auto-add-security: false
+    swagger-ui:
+      always-include: true
