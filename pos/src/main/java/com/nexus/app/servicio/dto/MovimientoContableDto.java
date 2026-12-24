@@ -3,9 +3,10 @@ package com.nexus.app.servicio.dto;
 import java.math.BigDecimal;
 
 public class MovimientoContableDto  extends LoteVentasErpRequest {
-      public enum TipoPolizaEnum {
-                POLIZA_VENTA_SUCURSAL
-        }
+    
+    public enum TipoPolizaEnum {
+        POLIZA_VENTA_SUCURSAL
+    }
 
         private String polizaId;
         private TipoPolizaEnum tipoPoliza;

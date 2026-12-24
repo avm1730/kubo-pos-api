@@ -9,11 +9,9 @@ import jakarta.enterprise.context.ApplicationScoped;
 @ApplicationScoped 
 public class ProductosRepository extends NexusCrud<ProductoEntidad>{
 
-    public ProductosRepository(Class<ProductoEntidad> entityClass) {
-        super(entityClass);
-        //TODO Auto-generated constructor stub
+  public ProductosRepository() {
+        super(ProductoEntidad.class);
     }
-
     public Optional<ProductoEntidad> buscarPorCodigo(String codigo){
 		
 		String query="SELECT p FROM ProductoEntidad p WHERE p.codigoBarra =:codigo";

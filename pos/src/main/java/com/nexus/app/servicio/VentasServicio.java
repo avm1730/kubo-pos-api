@@ -30,11 +30,12 @@ import jakarta.inject.Inject;
 public class VentasServicio {
 
     private VentaDetalleEntidad ventaEntidadDetalleEntidad;
+
     private List<VentaDetalleEntidad> ventaEntidadDetalleList;
 
-	
     @Inject 
     VentasDetalleRepository ventasDetalleRepository;
+
 	@Inject 
 	VentasTransactional ventasTransaction;
 	
@@ -174,7 +175,7 @@ public class VentasServicio {
 
     public List<VentaDetalleEntidad> getConcentradoVentasDiarias()
     {
-      List<VentaDetalleEntidad> pendientes = this.ventasTransaction
+    List<VentaDetalleEntidad> pendientes = this.ventasTransaction
             .agruparPorEstatusSucursalYCodigo(EstatusVentaEnum.PENDIENTE);
     return pendientes != null ? pendientes : List.of();
     }
@@ -206,46 +207,42 @@ public class VentasServicio {
 
 
         // Lógica para armar el lote de contabilidad
-       MovimientoContableDto movimientoContableDto=new MovimientoContableDto();
-       movimientoContableDto.setIdLote(this.generadorLotesCodigo.generarCodigoLote());
-       movimientoContableDto.setTraceId(this.generadorLotesCodigo.generarTrazaLote());
-       movimientoContableDto.setOrigen("POS");
-       movimientoContableDto.setDestino(DestinoLoteEnum.CONTABILIDAD);
+    MovimientoContableDto movimientoContableDto=new MovimientoContableDto();
+    movimientoContableDto.setIdLote(this.generadorLotesCodigo.generarCodigoLote());
+    movimientoContableDto.setTraceId(this.generadorLotesCodigo.generarTrazaLote());
+    movimientoContableDto.setOrigen("POS");
+    movimientoContableDto.setDestino(DestinoLoteEnum.CONTABILIDAD);
        //DAtA
-       movimientoContableDto.setListaFolios(daoPolizaSucursalData.getListaFolios());
-       movimientoContableDto.setTotalElementos(daoPolizaSucursalData.getTotalElementos());
-       movimientoContableDto.setMontoPoliza(daoPolizaSucursalData.getTotalMonto());
-       movimientoContableDto.setTipoPoliza(MovimientoContableDto.TipoPolizaEnum.POLIZA_VENTA_SUCURSAL);
-       movimientoContableDto.setFecha(new Date(System.currentTimeMillis()));
-       return movimientoContableDto;
-
-       
-      
+    movimientoContableDto.setListaFolios(daoPolizaSucursalData.getListaFolios());
+    movimientoContableDto.setTotalElementos(daoPolizaSucursalData.getTotalElementos());
+    movimientoContableDto.setMontoPoliza(daoPolizaSucursalData.getTotalMonto());
+    movimientoContableDto.setTipoPoliza(MovimientoContableDto.TipoPolizaEnum.POLIZA_VENTA_SUCURSAL);
+    movimientoContableDto.setFecha(new Date(System.currentTimeMillis()));
+    return movimientoContableDto;
        // Aquí puedes agregar la lógica para llenar los folios en la listaFolios
-
-       // Finalmente, envía el movimientoContableDto a donde necesites
-   }
+       // // Finalmente, envía el movimientoContableDto a donde necesites
+    }
 
         int totalElementos;
         List<Long> listaFolios;
         Date fecha;
 
-         public PolizaSucursalData ventaPolizaDetalles(){
+    public PolizaSucursalData ventaPolizaDetalles(){
             int totaleElmentos=0;
             BigDecimal montoTotal=BigDecimal.ZERO;
             List<String> listaFolios = new ArrayList<String>();
-       ventaEntidadDetalleList= this.ventasDetalleRepository.agruparPorEstatusSucursalYCodigo(EstatusVentaEnum.PENDIENTE);
-       for (VentaDetalleEntidad detalle : ventaEntidadDetalleList) {
-        listaFolios.add(detalle.getNumeroTransaccion());
+            ventaEntidadDetalleList= this.ventasDetalleRepository.agruparPorEstatusSucursalYCodigo(EstatusVentaEnum.PENDIENTE);
+            for (VentaDetalleEntidad detalle : ventaEntidadDetalleList) {
+                listaFolios.add(detalle.getNumeroTransaccion());
 
            // Lógica para procesar cada detalle de ventafo
-           for(VentasEntidad ventas: detalle.getVentas()) {
-            totaleElmentos=totaleElmentos+ventas.getCantidadProducto();
+                    for(VentasEntidad ventas: detalle.getVentas()) {
+                            totaleElmentos=totaleElmentos+ventas.getCantidadProducto();
             montoTotal=montoTotal.add(ventas.getTotal());
 
 
                // Procesar cada venta
-           }
+            }
 
 
        }
